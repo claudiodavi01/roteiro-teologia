@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roteiro de Estudos em Teologia — Checklist Interativo</title>
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#F0F4F9',
+              100: '#D9E4F2',
+              200: '#B4C9E4',
+              600: '#274C7E',
+              700: '#1B365D',
+              800: '#142947',
+              900: '#0D1C33',
+            },
+            gold: {
+              50: '#FEFCE8',
+              100: '#FEF9C3',
+              200: '#FEF08A',
+              500: '#D4AF37',
+              600: '#CA8A04',
+              700: '#A16207',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    /* Transição suave para barras de progresso */
+    .progress-bar-fill {
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-gold-200 selection:text-navy-900">
+
+  <!-- Cabeçalho Principal -->
+  <header class="bg-navy-700 text-white shadow-md border-b-4 border-gold-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-navy-800 border border-gold-500/40 flex items-center justify-center shrink-0 shadow-inner">
+            <!-- Ícone Livro Aberto -->
+            <svg class="w-6 h-6 text-gold-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-gold-500 mb-0.5">Trilha Gratuita • 12 Meses</span>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white leading-tight">
+              Roteiro de Estudos em Teologia
+            </h1>
+            <p class="text-xs sm:text-sm text-navy-100 mt-0.5">
+              Checklist interativo do básico ao avançado com anotações e rotina semanal
+            </p>
+          </div>
+        </div>
+
+        <!-- Botões discretos de Backup e Reset -->
+        <div class="flex flex-wrap items-center gap-2 pt-2 md:pt-0 border-t border-navy-600 md:border-0">
+          <button id="btn-export" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-navy-800 hover:bg-navy-600 text-navy-100 hover:text-white border border-navy-600 transition cursor-pointer" title="Exportar backup em JSON">
+            <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Exportar JSON
+          </button>
+          <button id="btn-import" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-navy-800 hover:bg-navy-600 text-navy-100 hover:text-white border border-navy-600 transition cursor-pointer" title="Importar backup em JSON">
+            <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            Importar JSON
+          </button>
+          <input id="input-import-file" type="file" accept="application/json,.json" class="hidden">
+          <button id="btn-reset" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-navy-900/60 hover:bg-red-900/70 text-navy-200 hover:text-red-100 border border-navy-600 hover:border-red-700 transition cursor-pointer" title="Resetar todo o progresso">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Resetar
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- 1. Painel de Progresso Geral -->
+    <section aria-label="Painel de Progresso Geral" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-navy-700 flex items-center gap-2">
+            <span>Progresso Geral da Formação</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Acompanhe sua evolução nas 4 fases do roteiro teológico
+          </p>
+        </div>
+        <div class="flex items-baseline gap-2.5">
+          <span id="overall-count" class="text-sm font-medium text-slate-600">0 de 21 tópicos</span>
+          <span id="overall-percent" class="text-2xl sm:text-3xl font-extrabold text-navy-700">0%</span>
+        </div>
+      </div>
+
+      <!-- Barra de Progresso Geral -->
+      <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80 mb-5">
+        <div id="overall-bar" class="progress-bar-fill h-full bg-gradient-to-r from-navy-700 via-navy-600 to-gold-500 rounded-full" style="width: 0%"></div>
+      </div>
+
+      <!-- Mini-barras de Progresso das 4 Fases -->
+      <div id="phase-mini-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Renderizado via JS -->
+      </div>
+    </section>
+
+    <!-- Layout em 2 Colunas: Checklist Principal + Rotina Semanal -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Coluna Esquerda: Filtros e Checklist das 4 Fases -->
+      <section class="lg:col-span-8 space-y-5" aria-label="Checklist de Estudos">
+
+        <!-- Barra de Filtros -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <!-- Filtro por Status -->
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl w-full sm:w-auto">
+            <button data-status-filter="all" class="status-filter-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">
+              Todos
+            </button>
+            <button data-status-filter="pending" class="status-filter-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">
+              Pendentes
+            </button>
+            <button data-status-filter="completed" class="status-filter-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">
+              Concluídos
+            </button>
+          </div>
+
+          <!-- Seletor por Fase -->
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <label for="phase-select" class="text-xs font-semibold text-slate-500 whitespace-nowrap">Fase:</label>
+            <select id="phase-select" class="w-full sm:w-52 bg-slate-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-navy-700/20 focus:border-navy-700 cursor-pointer">
+              <option value="all">Todas as Fases</option>
+              <option value="1">Fase 1: Fundamentos Bíblicos</option>
+              <option value="2">Fase 2: Teologia Sistemática</option>
+              <option value="3">Fase 3: História e Apologética</option>
+              <option value="4">Fase 4: Exegese, Ensino e Prática</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Lista das Fases -->
+        <div id="phases-container" class="space-y-5">
+          <!-- Renderizado via JS -->
+        </div>
+      </section>
+
+      <!-- Coluna Direita: Rastreador de Rotina Semanal -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-6 space-y-5" aria-label="Rastreador de Rotina Semanal">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <!-- Topo do Card Semanal -->
+          <div class="bg-navy-700 text-white p-5 border-b-2 border-gold-500">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gold-500">30 a 45 min / dia</span>
+                <h2 class="text-lg font-bold leading-snug mt-0.5">Rotina Semanal</h2>
+              </div>
+              <div class="bg-navy-800 border border-gold-500/40 rounded-xl px-3 py-1.5 text-center shrink-0">
+                <div id="weeks-completed-count" class="text-lg font-extrabold text-gold-500 leading-none">0</div>
+                <div class="text-[10px] font-medium text-navy-100 uppercase tracking-wide mt-0.5">Semanas</div>
+              </div>
+            </div>
+
+            <!-- Barra de progresso da semana -->
+            <div class="mt-4">
+              <div class="flex justify-between text-xs text-navy-100 mb-1.5">
+                <span>Cumprimento da semana</span>
+                <span id="weekly-progress-text" class="font-semibold text-gold-500">0/6 dias</span>
+              </div>
+              <div class="w-full h-2 bg-navy-900/70 rounded-full overflow-hidden">
+                <div id="weekly-progress-bar" class="progress-bar-fill h-full bg-gold-500 rounded-full" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista de Dias da Semana -->
+          <div id="weekly-list" class="p-4 divide-y divide-slate-100">
+            <!-- Renderizado via JS -->
+          </div>
+
+          <!-- Rodapé do Card Semanal -->
+          <div class="p-4 bg-slate-50 border-t border-slate-200">
+            <button id="btn-new-week" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-700 hover:bg-navy-800 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+              <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Iniciar nova semana
+            </button>
+            <p class="text-[11px] text-slate-500 text-center mt-2">
+              Limpa os checks acima e soma +1 no contador de semanas concluídas.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card de Dica Rápida -->
+        <div class="bg-gold-50/70 border border-gold-200 rounded-2xl p-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gold-100 text-gold-700 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold text-navy-800 uppercase tracking-wide">Salvamento Automático</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Todo o seu progresso, anotações e tópicos personalizados são salvos automaticamente neste navegador. Use <strong>Exportar JSON</strong> periodicamente para guardar uma cópia de segurança.
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Roteiro de Estudos em Teologia — Checklist Interativo</span>
+      <span>Progresso salvo localmente no navegador</span>
+    </div>
+  </footer>
+
+  <!-- Modal de Confirmação de Reset -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/60 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-navy-900">Resetar todo o progresso?</h3>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed mb-6">
+        Esta ação apagará todas as marcações de conclusão, anotações pessoais, tópicos personalizados e o contador de semanas. Recomendamos exportar um backup em JSON antes de continuar.
+      </p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="btn-cancel-reset" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+          Cancelar
+        </button>
+        <button id="btn-confirm-reset" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-700 transition cursor-pointer">
+          Sim, resetar tudo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificação -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * Roteiro de Estudos em Teologia — Checklist Interativo
+     * Persistência completa via localStorage + Backup/Restauração JSON
+     */
+
+    const STORAGE_KEY = 'teologia_roteiro_checklist_v1';
+
+    // Definição inicial das 4 fases e seus 21 tópicos pré-carregados
+    const DEFAULT_PHASES = [
+      {
+        id: 1,
+        title: 'Fase 1: Fundamentos Bíblicos',
+        period: 'Meses 1 a 3',
+        description: 'Panorama das Escrituras, gêneros literários e princípios básicos de interpretação.',
+        items: [
+          { id: 'f1-1', title: 'Panorama do Antigo Testamento', source: 'BibleProject PT-BR', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f1-2', title: 'Panorama do Novo Testamento', source: 'BibleProject PT-BR', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f1-3', title: 'Gêneros literários bíblicos (narrativas, poesia, parábolas e epístolas)', source: 'BibleProject PT-BR', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f1-4', title: 'Bibliologia: formação, cânon, manuscritos e tradução da Bíblia', source: 'Academia da Bíblia (SBB)', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f1-5', title: 'Hermenêutica básica: princípios de interpretação no contexto', source: 'Academia da Bíblia (SBB)', completed: false, completedAt: null, notes: '', custom: false },
+        ]
+      },
+      {
+        id: 2,
+        title: 'Fase 2: Teologia Sistemática',
+        period: 'Meses 4 a 6',
+        description: 'Organização das grandes doutrinas centrais da fé cristã.',
+        items: [
+          { id: 'f2-1', title: 'Teologia Própria (Deus) e Cristologia (Cristo)', source: 'Prime Cursos / IBD', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f2-2', title: 'Pneumatologia (Espírito Santo) e Antropologia (Humanidade e Pecado)', source: 'Prime Cursos / IBD', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f2-3', title: 'Soteriologia (Salvação), Eclesiologia (Igreja) e Escatologia (Últimas Coisas)', source: 'Prime Cursos / IBD', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f2-4', title: 'Concluir curso Teologia Básica (50h)', source: 'Prime Cursos', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f2-5', title: 'Revisão com videoaulas, e-books e mapas mentais', source: 'Instituto Bíblico Discipular', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f2-6', title: 'Leitura complementar de apostilas de Teologia Sistemática', source: 'GINEAD / Abeline', completed: false, completedAt: null, notes: '', custom: false },
+        ]
+      },
+      {
+        id: 3,
+        title: 'Fase 3: História da Igreja e Apologética',
+        period: 'Meses 7 a 9',
+        description: 'Desenvolvimento histórico do cristianismo, credos e defesa da fé.',
+        items: [
+          { id: 'f3-1', title: 'Igreja Primitiva, Pais da Igreja e Concílios históricos', source: 'Instituto Bíblico Discipular', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f3-2', title: 'Leitura comentada dos Credos Históricos (Apostólico e Niceno)', source: 'Monergismo.com / Domínio Público', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f3-3', title: 'Idade Média, Reforma Protestante e movimentos missionários modernos', source: 'Instituto Bíblico Discipular', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f3-4', title: 'Linhas do tempo históricas e autores clássicos', source: 'Instituto Bíblico Discipular', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f3-5', title: 'Fundamentos de Apologética e defesa da fé', source: 'Acervos clássicos / Monergismo.com', completed: false, completedAt: null, notes: '', custom: false },
+        ]
+      },
+      {
+        id: 4,
+        title: 'Fase 4: Exegese, Ensino e Prática',
+        period: 'Meses 10 a 12',
+        description: 'Estudo aprofundado, ferramentas de línguas originais e preparo de aulas.',
+        items: [
+          { id: 'f4-1', title: 'Método indutivo de estudo bíblico (Observação, Interpretação e Aplicação)', source: 'Estudo Prático', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f4-2', title: 'Homilética básica: estrutura de mensagens, estudos e aulas', source: 'Seminário EBNESR', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f4-3', title: 'Liderança espiritual, ministério e ensino bíblico', source: 'Seminário EBNESR', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f4-4', title: 'Prática com Dicionário Strong e texto interlinear (grego/hebraico)', source: 'STEP Bible / Blue Letter Bible', completed: false, completedAt: null, notes: '', custom: false },
+          { id: 'f4-5', title: 'Projeto prático: montar e estruturar um esboço completo de aula ou estudo bíblico', source: 'Aplicação Prática', completed: false, completedAt: null, notes: '', custom: false },
+        ]
+      }
+    ];
+
+    // Definição inicial da rotina semanal
+    const DEFAULT_WEEKLY = [
+      { id: 'seg', day: 'Segunda', task: 'Aula ou leitura + anotações curtas', done: false },
+      { id: 'ter', day: 'Terça', task: 'Aula ou leitura + anotações curtas', done: false },
+      { id: 'qua', day: 'Quarta', task: 'Aula ou leitura + anotações curtas', done: false },
+      { id: 'qui', day: 'Quinta', task: 'Leitura bíblica direta no contexto', done: false },
+      { id: 'sex', day: 'Sexta', task: 'Resumo de 1 página ou esboço de aula', done: false },
+      { id: 'fds', day: 'Fim de semana', task: 'Revisão leve ou descanso', done: false },
+    ];
+
+    // Estado da aplicação
+    let state = loadState();
+    let activeStatusFilter = 'all'; // 'all' | 'pending' | 'completed'
+    let activePhaseFilter = 'all';  // 'all' | '1' | '2' | '3' | '4'
+    let openNotesSet = new Set();   // IDs dos tópicos com painel de anotações aberto
+    let openAddFormSet = new Set(); // IDs das fases com formulário de novo tópico aberto
+
+    // Cria uma cópia limpa do estado inicial
+    function createDefaultState() {
+      return {
+        phases: JSON.parse(JSON.stringify(DEFAULT_PHASES)),
+        weekly: JSON.parse(JSON.stringify(DEFAULT_WEEKLY)),
+        weeksCompleted: 0,
+      };
+    }
+
+    // Carrega o estado do localStorage com tratamento de erro
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.phases) || !Array.isArray(parsed.weekly)) {
+          return createDefaultState();
+        }
+        return {
+          phases: parsed.phases,
+          weekly: parsed.weekly,
+          weeksCompleted: typeof parsed.weeksCompleted === 'number' ? parsed.weeksCompleted : 0,
+        };
+      } catch (e) {
+        console.error('Erro ao carregar dados do localStorage:', e);
+        return createDefaultState();
+      }
+    }
+
+    // Salva o estado no localStorage
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Erro ao salvar no localStorage:', e);
+        showToast('Não foi possível salvar no navegador.', 'error');
+      }
+    }
+
+    // Formata a data atual em PT-BR (DD/MM/AAAA)
+    function formatTodayBR() {
+      const now = new Date();
+      return now.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    // Escapa HTML para evitar injeção em textos inseridos pelo usuário
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Exibe uma notificação discreta (Toast)
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-red-700 text-white border-red-800'
+        : 'bg-navy-800 text-white border-gold-500/60';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ${bgClass}`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-red-300' : 'bg-gold-500'} shrink-0"></span>
+        <span>${escapeHTML(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // Renderiza todo o aplicativo
+    function renderAll() {
+      renderProgressPanel();
+      renderFilterButtons();
+      renderPhases();
+      renderWeeklyTracker();
+    }
+
+    // 1. Renderiza o Painel de Progresso Geral e Mini-barras das 4 Fases
+    function renderProgressPanel() {
+      let totalItems = 0;
+      let totalCompleted = 0;
+
+      state.phases.forEach(phase => {
+        totalItems += phase.items.length;
+        totalCompleted += phase.items.filter(i => i.completed).length;
+      });
+
+      const overallPercent = totalItems > 0 ? Math.round((totalCompleted / totalItems) * 100) : 0;
+
+      document.getElementById('overall-count').textContent = `${totalCompleted} de ${totalItems} tópicos`;
+      document.getElementById('overall-percent').textContent = `${overallPercent}%`;
+      document.getElementById('overall-bar').style.width = `${overallPercent}%`;
+
+      const miniCardsContainer = document.getElementById('phase-mini-cards');
+      miniCardsContainer.innerHTML = state.phases.map(phase => {
+        const count = phase.items.length;
+        const done = phase.items.filter(i => i.completed).length;
+        const pct = count > 0 ? Math.round((done / count) * 100) : 0;
+        const isSelected = activePhaseFilter === String(phase.id);
+
+        return `
+          <button type="button" onclick="selectPhaseFilter('${phase.id}')" class="text-left p-3.5 rounded-xl border transition cursor-pointer ${
+            isSelected
+              ? 'bg-navy-50 border-navy-700 ring-2 ring-navy-700/15'
+              : 'bg-slate-50/80 border-slate-200 hover:border-navy-200 hover:bg-white'
+          }">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-bold text-navy-700">Fase ${phase.id}</span>
+              <span class="text-xs font-bold ${pct === 100 ? 'text-gold-600' : 'text-slate-600'}">${pct}%</span>
+            </div>
+            <div class="text-[11px] text-slate-500 truncate mb-2">${escapeHTML(phase.title.replace(/^Fase \d+:\s*/, ''))}</div>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="progress-bar-fill h-full ${pct === 100 ? 'bg-gold-500' : 'bg-navy-700'} rounded-full" style="width: ${pct}%"></div>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-1.5">${done}/${count} concluídos</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Atualiza o estilo visual dos botões de filtro
+    function renderFilterButtons() {
+      document.querySelectorAll('.status-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.statusFilter === activeStatusFilter;
+        if (isActive) {
+          btn.className = 'status-filter-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-700 text-white shadow-xs transition cursor-pointer';
+        } else {
+          btn.className = 'status-filter-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-700 hover:bg-white/70 transition cursor-pointer';
+        }
+      });
+      document.getElementById('phase-select').value = activePhaseFilter;
+    }
+
+    // 2. Renderiza as Fases e seus Itens
+    function renderPhases() {
+      const container = document.getElementById('phases-container');
+      const visiblePhases = state.phases.filter(p => activePhaseFilter === 'all' || String(p.id) === activePhaseFilter);
+
+      let html = '';
+
+      visiblePhases.forEach(phase => {
+        const filteredItems = phase.items.filter(item => {
+          if (activeStatusFilter === 'pending') return !item.completed;
+          if (activeStatusFilter === 'completed') return item.completed;
+          return true;
+        });
+
+        const totalInPhase = phase.items.length;
+        const doneInPhase = phase.items.filter(i => i.completed).length;
+        const pctInPhase = totalInPhase > 0 ? Math.round((doneInPhase / totalInPhase) * 100) : 0;
+        const isAddOpen = openAddFormSet.has(phase.id);
+
+        html += `
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <!-- Cabeçalho da Fase -->
+            <div class="px-5 py-4 bg-slate-50/90 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-base sm:text-lg font-bold text-navy-700">${escapeHTML(phase.title)}</h3>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-gold-100 text-gold-700 border border-gold-200">
+                    ${escapeHTML(phase.period)}
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">${escapeHTML(phase.description)}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs font-bold text-navy-700 bg-navy-50 px-2.5 py-1 rounded-lg border border-navy-100">
+                  ${doneInPhase}/${totalInPhase} (${pctInPhase}%)
+                </span>
+              </div>
+            </div>
+
+            <!-- Lista de Tópicos -->
+            <div class="divide-y divide-slate-100">
+              ${filteredItems.length === 0 ? `
+                <div class="p-6 text-center text-sm text-slate-400">
+                  Nenhum tópico encontrado nesta fase com o filtro atual.
+                </div>
+              ` : filteredItems.map(item => renderTaskItem(phase.id, item)).join('')}
+            </div>
+
+            <!-- Rodapé da Fase: Adicionar Tópico Personalizado -->
+            <div class="px-5 py-3.5 bg-slate-50/60 border-t border-slate-100">
+              ${isAddOpen ? `
+                <form onsubmit="handleAddCustomTopic(event, ${phase.id})" class="space-y-3">
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                    <div class="sm:col-span-7">
+                      <input type="text" name="title" required placeholder="Título do novo tópico de estudo..." class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-700/20 focus:border-navy-700" />
+                    </div>
+                    <div class="sm:col-span-5">
+                      <input type="text" name="source" placeholder="Fonte / Material (opcional)" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-700/20 focus:border-navy-700" />
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-end gap-2">
+                    <button type="button" onclick="toggleAddForm(${phase.id})" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+                      Cancelar
+                    </button>
+                    <button type="submit" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-navy-700 hover:bg-navy-800 text-white transition cursor-pointer">
+                      Adicionar tópico
+                    </button>
+                  </div>
+                </form>
+              ` : `
+                <button type="button" onclick="toggleAddForm(${phase.id})" class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-700 hover:text-gold-600 transition cursor-pointer py-1">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                  Adicionar tópico personalizado nesta fase
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // Renderiza um item individual do checklist
+    function renderTaskItem(phaseId, item) {
+      const isNoteOpen = openNotesSet.has(item.id);
+      const hasNotes = item.notes && item.notes.trim().length > 0;
+
+      return `
+        <div class="p-4 sm:px-5 transition ${item.completed ? 'bg-slate-50/50' : 'bg-white hover:bg-slate-50/40'}">
+          <div class="flex items-start gap-3.5">
+            <!-- Checkbox -->
+            <label class="relative flex items-center justify-center pt-0.5 cursor-pointer shrink-0">
+              <input
+                type="checkbox"
+                ${item.completed ? 'checked' : ''}
+                onchange="toggleTask(${phaseId}, '${item.id}')"
+                class="peer sr-only"
+              />
+              <span class="w-5 h-5 rounded-md border-2 flex items-center justify-center transition ${
+                item.completed
+                  ? 'bg-navy-700 border-navy-700 text-gold-500'
+                  : 'bg-white border-slate-300 hover:border-navy-600'
+              }">
+                ${item.completed ? `
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                ` : ''}
+              </span>
+            </label>
+
+            <!-- Conteúdo do Tópico -->
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                <span class="text-sm sm:text-[15px] font-medium leading-snug ${
+                  item.completed ? 'line-through text-slate-400' : 'text-slate-800'
+                }">
+                  ${escapeHTML(item.title)}
+                </span>
+
+                <!-- Ações do Item -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onclick="toggleNotes('${item.id}')"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+                      isNoteOpen || hasNotes
+                        ? 'bg-gold-50 text-gold-700 border-gold-200 hover:bg-gold-100'
+                        : 'bg-white text-slate-600 border-slate-200 hover:border-navy-200 hover:text-navy-700'
+                    }"
+                    title="Abrir anotações deste tópico"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                    <span>${hasNotes ? 'Anotações' : 'Anotar'}</span>
+                  </button>
+
+                  ${item.custom ? `
+                    <button
+                      type="button"
+                      onclick="deleteCustomTopic(${phaseId}, '${item.id}')"
+                      class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition cursor-pointer"
+                      title="Remover tópico personalizado"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- Metadados: Badge de Fonte + Data de Conclusão -->
+              <div class="flex flex-wrap items-center gap-2 mt-2">
+                ${item.source ? `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-navy-50 text-navy-700 border border-navy-100">
+                    <svg class="w-3 h-3 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    ${escapeHTML(item.source)}
+                  </span>
+                ` : ''}
+
+                ${item.custom ? `
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600">
+                    Personalizado
+                  </span>
+                ` : ''}
+
+                ${item.completed && item.completedAt ? `
+                  <span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    Concluído em ${escapeHTML(item.completedAt)}
+                  </span>
+                ` : ''}
+              </div>
+
+              <!-- Área Expansível de Minhas Anotações -->
+              ${isNoteOpen ? `
+                <div class="mt-3 pt-3 border-t border-slate-100">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="note-${item.id}" class="text-xs font-semibold text-navy-700">
+                      Minhas anotações (insights, links ou versículos)
+                    </label>
+                    <span id="note-status-${item.id}" class="text-[11px] text-slate-400">Salvo automaticamente</span>
+                  </div>
+                  <textarea
+                    id="note-${item.id}"
+                    rows="3"
+                    oninput="updateTaskNote(${phaseId}, '${item.id}', this.value)"
+                    placeholder="Registre aqui seus resumos, referências bíblicas, dúvidas ou links úteis..."
+                    class="w-full p-3 text-xs sm:text-sm bg-gold-50/40 border border-gold-200 rounded-xl text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-gold-500/30 focus:border-gold-500 resize-y"
+                  >${escapeHTML(item.notes || '')}</textarea>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. Renderiza o Rastreador de Rotina Semanal
+    function renderWeeklyTracker() {
+      const doneCount = state.weekly.filter(d => d.done).length;
+      const totalDays = state.weekly.length;
+      const pct = totalDays > 0 ? Math.round((doneCount / totalDays) * 100) : 0;
+
+      document.getElementById('weeks-completed-count').textContent = state.weeksCompleted;
+      document.getElementById('weekly-progress-text').textContent = `${doneCount}/${totalDays} dias`;
+      document.getElementById('weekly-progress-bar').style.width = `${pct}%`;
+
+      const list = document.getElementById('weekly-list');
+      list.innerHTML = state.weekly.map(entry => `
+        <label class="flex items-start gap-3 py-3 cursor-pointer group">
+          <input
+            type="checkbox"
+            ${entry.done ? 'checked' : ''}
+            onchange="toggleWeeklyDay('${entry.id}')"
+            class="peer sr-only"
+          />
+          <span class="w-5 h-5 mt-0.5 rounded-md border-2 flex items-center justify-center shrink-0 transition ${
+            entry.done
+              ? 'bg-gold-500 border-gold-500 text-navy-900'
+              : 'bg-white border-slate-300 group-hover:border-navy-600'
+          }">
+            ${entry.done ? `
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            ` : ''}
+          </span>
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-bold uppercase tracking-wide ${entry.done ? 'text-slate-400 line-through' : 'text-navy-700'}">
+              ${escapeHTML(entry.day)}
+            </div>
+            <div class="text-xs sm:text-sm ${entry.done ? 'text-slate-400 line-through' : 'text-slate-600'}">
+              ${escapeHTML(entry.task)}
+            </div>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    // --- Ações Interativas ---
+
+    window.toggleTask = function(phaseId, itemId) {
+      const phase = state.phases.find(p => p.id === phaseId);
+      if (!phase) return;
+      const item = phase.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      item.completed = !item.completed;
+      item.completedAt = item.completed ? formatTodayBR() : null;
+      saveState();
+      renderProgressPanel();
+      renderPhases();
+    };
+
+    window.toggleNotes = function(itemId) {
+      if (openNotesSet.has(itemId)) {
+        openNotesSet.delete(itemId);
+      } else {
+        openNotesSet.add(itemId);
+      }
+      renderPhases();
+    };
+
+    window.updateTaskNote = function(phaseId, itemId, value) {
+      const phase = state.phases.find(p => p.id === phaseId);
+      if (!phase) return;
+      const item = phase.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      item.notes = value;
+      saveState();
+
+      const statusEl = document.getElementById(`note-status-${itemId}`);
+      if (statusEl) {
+        statusEl.textContent = 'Salvo agora';
+        statusEl.classList.add('text-emerald-600');
+        setTimeout(() => {
+          statusEl.textContent = 'Salvo automaticamente';
+          statusEl.classList.remove('text-emerald-600');
+        }, 1200);
+      }
+    };
+
+    window.toggleAddForm = function(phaseId) {
+      if (openAddFormSet.has(phaseId)) {
+        openAddFormSet.delete(phaseId);
+      } else {
+        openAddFormSet.add(phaseId);
+      }
+      renderPhases();
+    };
+
+    window.handleAddCustomTopic = function(event, phaseId) {
+      event.preventDefault();
+      const form = event.target;
+      const title = form.title.value.trim();
+      const source = form.source.value.trim() || 'Estudo Personalizado';
+      if (!title) return;
+
+      const phase = state.phases.find(p => p.id === phaseId);
+      if (!phase) return;
+
+      phase.items.push({
+        id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        title,
+        source,
+        completed: false,
+        completedAt: null,
+        notes: '',
+        custom: true,
+      });
+
+      openAddFormSet.delete(phaseId);
+      saveState();
+      renderProgressPanel();
+      renderPhases();
+      showToast('Tópico personalizado adicionado!');
+    };
+
+    window.deleteCustomTopic = function(phaseId, itemId) {
+      const phase = state.phases.find(p => p.id === phaseId);
+      if (!phase) return;
+
+      phase.items = phase.items.filter(i => i.id !== itemId);
+      openNotesSet.delete(itemId);
+      saveState();
+      renderProgressPanel();
+      renderPhases();
+      showToast('Tópico personalizado removido.');
+    };
+
+    window.toggleWeeklyDay = function(dayId) {
+      const entry = state.weekly.find(d => d.id === dayId);
+      if (!entry) return;
+      entry.done = !entry.done;
+      saveState();
+      renderWeeklyTracker();
+    };
+
+    window.selectPhaseFilter = function(phaseId) {
+      activePhaseFilter = activePhaseFilter === String(phaseId) ? 'all' : String(phaseId);
+      renderProgressPanel();
+      renderFilterButtons();
+      renderPhases();
+    };
+
+    // --- Event Listeners Globais ---
+
+    // Filtros de status
+    document.querySelectorAll('.status-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeStatusFilter = btn.dataset.statusFilter;
+        renderFilterButtons();
+        renderPhases();
+      });
+    });
+
+    // Seletor de fase
+    document.getElementById('phase-select').addEventListener('change', (e) => {
+      activePhaseFilter = e.target.value;
+      renderProgressPanel();
+      renderPhases();
+    });
+
+    // Iniciar nova semana
+    document.getElementById('btn-new-week').addEventListener('click', () => {
+      state.weekly.forEach(d => d.done = false);
+      state.weeksCompleted += 1;
+      saveState();
+      renderWeeklyTracker();
+      showToast(`Semana #${state.weeksCompleted} registrada! Nova semana iniciada.`);
+    });
+
+    // Exportar Backup JSON
+    document.getElementById('btn-export').addEventListener('click', () => {
+      try {
+        const dataStr = JSON.stringify(state, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateStamp = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `backup-teologia-checklist-${dateStamp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON exportado com sucesso!');
+      } catch (e) {
+        console.error('Erro ao exportar JSON:', e);
+        showToast('Erro ao exportar backup.', 'error');
+      }
+    });
+
+    // Importar Backup JSON
+    const importInput = document.getElementById('input-import-file');
+    document.getElementById('btn-import').addEventListener('click', () => {
+      importInput.value = '';
+      importInput.click();
+    });
+
+    importInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const imported = JSON.parse(event.target.result);
+          if (!imported || !Array.isArray(imported.phases) || !Array.isArray(imported.weekly)) {
+            throw new Error('Formato de backup inválido.');
+          }
+          state = {
+            phases: imported.phases,
+            weekly: imported.weekly,
+            weeksCompleted: typeof imported.weeksCompleted === 'number' ? imported.weeksCompleted : 0,
+          };
+          saveState();
+          renderAll();
+          showToast('Backup restaurado com sucesso!');
+        } catch (err) {
+          console.error('Erro ao importar JSON:', err);
+          showToast('Arquivo JSON inválido ou incompatível.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Modal de Reset
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+
+    resetModal.addEventListener('click', (e) => {
+      if (e.target === resetModal) {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      state = createDefaultState();
+      openNotesSet.clear();
+      openAddFormSet.clear();
+      activeStatusFilter = 'all';
+      activePhaseFilter = 'all';
+      saveState();
+      renderAll();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      showToast('Todo o progresso foi resetado.');
+    });
+
+    // Inicialização
+    renderAll();
+  </script>
+</body>
+</html>
